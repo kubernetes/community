@@ -1,0 +1,18 @@
+# This file is generated from sigs.yaml. Do not edit it directly.
+# Update leadership or contact fields in sigs.yaml, then run make generate.
+
+usergroups:
+{{- range .Sigs}}
+  - name: {{or .Contact.SlackUsergroup (printf "%s-leads" .Dir)}}
+    long_name: SIG {{.Name}} Leads
+    description: {{or .Contact.SlackUsergroupDescription (printf "Active chairs and technical leads for SIG %s." .Name)}}
+    channels:
+      - {{.Contact.Slack}}
+      {{- range .Contact.SlackUsergroupChannels}}
+      - {{.}}
+      {{- end}}
+    members:
+      {{- range .Leadership.Owners}}
+      - {{.GitHub}}
+      {{- end}}
+{{- end}}
