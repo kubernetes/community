@@ -2709,14 +2709,14 @@ sigs:
     label: release
     leadership:
       chairs:
-        - github: jeremyrickard
-          name: Jeremy Rickard
-          company: Microsoft
-          email: jeremy.r.rickard@gmail.com
         - github: justaugustus
           name: Stephen Augustus
           company: Bloomberg
           email: k8s@auggie.dev
+        - github: katcosgrove
+          name: Kat Cosgrove
+          company: VillageSQL
+          email: kat.cosgrove@gmail.com
         - github: saschagrunert
           name: Sascha Grunert
           company: Red Hat
@@ -2743,6 +2743,8 @@ sigs:
           name: Daniel Mangum
         - github: jdumars
           name: Jaice Singer DuMars
+        - github: jeremyrickard
+          name: Jeremy Rickard
         - github: tpepper
           name: Tim Pepper
     meetings:

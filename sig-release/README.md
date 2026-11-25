@@ -23,8 +23,8 @@ The [charter](charter.md) defines the scope and governance of the Release Specia
 ### Chairs
 The Chairs of the SIG run operations and processes governing the SIG.
 
-* Jeremy Rickard (**[@jeremyrickard](https://github.com/jeremyrickard)**), Microsoft
 * Stephen Augustus (**[@justaugustus](https://github.com/justaugustus)**), Bloomberg
+* Kat Cosgrove (**[@katcosgrove](https://github.com/katcosgrove)**), VillageSQL
 * Sascha Grunert (**[@saschagrunert](https://github.com/saschagrunert)**), Red Hat
 
 ### Technical Leads
@@ -41,6 +41,7 @@ subprojects, and resolve cross-subproject technical issues and decisions.
 * Caleb Miles (**[@calebamiles](https://github.com/calebamiles)**)
 * Daniel Mangum (**[@hasheddan](https://github.com/hasheddan)**)
 * Jaice Singer DuMars (**[@jdumars](https://github.com/jdumars)**)
+* Jeremy Rickard (**[@jeremyrickard](https://github.com/jeremyrickard)**)
 * Tim Pepper (**[@tpepper](https://github.com/tpepper)**)
 
 ## Contact
