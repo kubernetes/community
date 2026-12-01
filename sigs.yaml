@@ -3277,7 +3277,7 @@ sigs:
           email: bpratt@redhat.com
         - github: michelle192837
           name: Michelle Shepardson
-          company: Google
+          company: Independent
           email: michelle.192837@gmail.com
       tech_leads:
         - github: BenTheElder
@@ -3460,7 +3460,7 @@ sigs:
         leads:
           - github: michelle192837
             name: Michelle Shepardson
-            company: Google
+            company: Independent
             email: michelle.192837@gmail.com
       - name: testing-commons
         description: |
