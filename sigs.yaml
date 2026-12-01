@@ -2381,8 +2381,8 @@ sigs:
         day: Thursday
         time: "11:00"
         tz: PT (Pacific Time)
-        frequency: bi-weekly
-        url: https://zoom.us/j/4368454928
+        frequency: weekly
+        url: https://zoom.us/j/97327794616
         archive_url: https://docs.google.com/document/d/1gUq424F658_TxXWmhbcJbFkROWucrqSEjrFFl9Fcvuw/edit
       - description: Network Policy API Meeting
         day: Tuesday
