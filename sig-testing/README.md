@@ -25,7 +25,7 @@ The [charter](charter.md) defines the scope and governance of the Testing Specia
 The Chairs of the SIG run operations and processes governing the SIG.
 
 * Brady Pratt (**[@jbpratt](https://github.com/jbpratt)**), Red Hat
-* Michelle Shepardson (**[@michelle192837](https://github.com/michelle192837)**), Google
+* Michelle Shepardson (**[@michelle192837](https://github.com/michelle192837)**), Independent
 
 ### Technical Leads
 The Technical Leads of the SIG establish new subprojects, decommission existing
@@ -132,7 +132,7 @@ Miscellaneous tools and configuration to run the testing infrastructure for the 
 Welcome to TestGrid, a highly-configurable, interactive dashboard for viewing your test results in a grid!
 This hosts Kubernetes-related projects for TestGrid (currently, the new frontend). See https://github.com/GoogleCloudPlatform/testgrid for the main repository (currently, backend components).
 - **Leads:**
-  - Michelle Shepardson (**[@michelle192837](https://github.com/michelle192837)**), Google
+  - Michelle Shepardson (**[@michelle192837](https://github.com/michelle192837)**), Independent
 - **Owners:**
   - [kubernetes-sigs/testgrid](https://github.com/kubernetes-sigs/testgrid/blob/main/OWNERS)
 ### testing-commons
