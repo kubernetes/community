@@ -18,9 +18,9 @@ The [charter](charter.md) defines the scope and governance of the Workload Confo
 
 ## Meetings
 *Joining the [mailing list](https://groups.google.com/a/kubernetes.io/g/wg-workload-conformance) for the group will typically add invites for the following meetings to your calendar.*
-* WG Workload Conformance (bi-weekly meeting): [Wednesdays at 15:00 UTC](https://zoom.us/j/93906232217?pwd=FfCtaEI4lJGtDa19bv51qui1xGaT68.1) (bi-weekly). [Convert to your timezone](http://www.thetimezoneconverter.com/?t=15%3A00&tz=UTC).
+* WG Workload Conformance (bi-weekly meeting): [Wednesdays at 17:00 UTC](https://zoom.us/j/93906232217?pwd=FfCtaEI4lJGtDa19bv51qui1xGaT68.1) (first and third Wednesday of the month). [Convert to your timezone](http://www.thetimezoneconverter.com/?t=17%3A00&tz=UTC).
   * [Meeting notes and Agenda](https://docs.google.com/document/d/16GPnmukPqbTkauWb3CtXzA3aEDUXoVKY34gA41YQmPk/edit).
-  * [Meeting recordings]([TBD]).
+  * [Meeting recordings](https://www.youtube.com/playlist?list=PLSYHsaBEZd-I).
 
 ## Organizers
 
