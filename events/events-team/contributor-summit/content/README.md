@@ -27,6 +27,6 @@ All roles may have shadows.  Click the role name for that role's Handbook.
 [Unconference]: ./unconference.md
 [Contributor Workshops]: ./contributor-workshops.md
 [SIG Face-to-Face]: ./sig-f2f.md
-[SIG Meet & Greet]: ./meet-and-greet.md
+[SIG Meet & Greet]: ../../role-handbooks/meet-and-greet/README.md
 [Social Event Content]: ./social-content.md
-[Awards Ceremony]: ./awards-ceremony.md
+[Awards Ceremony]: ../../role-handbooks/awards/README.md
