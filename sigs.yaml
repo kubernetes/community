@@ -825,7 +825,7 @@ sigs:
       chairs:
         - github: ardaguclu
           name: Arda Guclu
-          company: Red Hat
+          company: vCluster
           email: ardaguclu@gmail.com
         - github: mpuckett159
           name: Marly Salazar

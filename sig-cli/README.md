@@ -26,7 +26,7 @@ The [charter](charter.md) defines the scope and governance of the CLI Special In
 ### Chairs
 The Chairs of the SIG run operations and processes governing the SIG.
 
-* Arda Guclu (**[@ardaguclu](https://github.com/ardaguclu)**), Red Hat
+* Arda Guclu (**[@ardaguclu](https://github.com/ardaguclu)**), vCluster
 * Marly Salazar (**[@mpuckett159](https://github.com/mpuckett159)**), Edera
 
 ### Technical Leads
