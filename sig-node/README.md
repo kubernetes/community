@@ -96,6 +96,9 @@ The following [subprojects][subproject-definition] are owned by sig-node:
 ### dra-driver-nvidia-gpu
 - **Owners:**
   - [kubernetes-sigs/dra-driver-nvidia-gpu](https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu/blob/main/OWNERS)
+### in-memory-node-liveness-detector
+- **Owners:**
+  - [kubernetes-sigs/in-memory-node-liveness-detector](https://github.com/kubernetes-sigs/in-memory-node-liveness-detector/blob/main/OWNERS)
 ### kernel-module-management
 - **Owners:**
   - [kubernetes-sigs/kernel-module-management](https://github.com/kubernetes-sigs/kernel-module-management/blob/main/OWNERS)

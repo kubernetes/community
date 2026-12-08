@@ -2650,6 +2650,9 @@ sigs:
       - name: dra-driver-nvidia-gpu
         owners:
           - https://raw.githubusercontent.com/kubernetes-sigs/dra-driver-nvidia-gpu/main/OWNERS
+      - name: in-memory-node-liveness-detector
+        owners:
+          - https://raw.githubusercontent.com/kubernetes-sigs/in-memory-node-liveness-detector/main/OWNERS
       - name: kernel-module-management
         owners:
           - https://raw.githubusercontent.com/kubernetes-sigs/kernel-module-management/main/OWNERS
