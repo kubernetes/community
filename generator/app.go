@@ -1148,7 +1148,7 @@ func generateCNCFMaintainersList(ctx *Context) error {
 			// only set service desk true as needed, do not override to false
 			// in case of maintainers spanning groups
 			if isServiceDesk {
-				serviceDesk[chair.Name] = true
+				serviceDesk[chair.GitHub] = true
 			}
 		}
 		for _, tl := range sig.Leadership.TechnicalLeads {
@@ -1156,7 +1156,7 @@ func generateCNCFMaintainersList(ctx *Context) error {
 			// only set service desk true as needed, do not override to false
 			// in case of maintainers spanning groups
 			if isServiceDesk {
-				serviceDesk[tl.Name] = true
+				serviceDesk[tl.GitHub] = true
 			}
 		}
 	}
