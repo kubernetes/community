@@ -37,6 +37,14 @@ Usergroups are pingable Slack groups. All members of a usergroup can be
 automatically added to certain channels. A usergroup must have at least one
 member. A usergroup can be removed by deleting it from the configuration.
 
+SIG lead usergroups are generated from `sigs.yaml` into `sigslackleads.yaml`.
+Do not edit that file directly; run `make generate` after leadership or contact
+changes. Every SIG chair and technical lead needs an entry in `users.yaml` whose
+key matches their GitHub login in `sigs.yaml`. A SIG's `contact` can set
+`slack_usergroup`, `slack_usergroup_description`, and `slack_usergroup_channels`
+to override the default `<sig-dir>-leads` handle, the default description, and
+add channels beyond `contact.slack`.
+
 Some usergroups (e.g. `@test-infra-oncall`) are managed by other tooling. To
 prevent Tempelis from trying to deactivate these usergroups, they can be included
 on the list and marked as `external: true`. Other usergroups should look like
