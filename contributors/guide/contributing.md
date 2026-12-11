@@ -119,7 +119,7 @@ The results appear on [testgrid](https://testgrid.k8s.io).
 
 sig-testing is responsible for that official infrastructure and CI.
 The associated automation is tracked in the [test-infra repo](https://git.k8s.io/test-infra).
-If you're looking to run e2e tests on your own infrastructure, [kubetest](https://git.k8s.io/test-infra/kubetest) is the mechanism.
+To run e2e tests on your own cluster, see [Testing against an existing cluster with kubetest2](/contributors/devel/sig-testing/e2e-tests-kubetest2.md#testing-against-an-existing-cluster).
 
 ## Security
 
