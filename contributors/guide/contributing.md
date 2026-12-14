@@ -42,7 +42,7 @@ For general questions and troubleshooting, use the [standard lines of communicat
 
 To check out code to work on, please refer to [the GitHub Workflow Guide](./github-workflow.md).
 
-The full workflow for a pull request is documented here: 
+The full workflow for a pull request is documented here:
 
 - [Kubernetes-specific github workflow](pull-requests.md#the-testing-and-merge-workflow).
 
@@ -55,13 +55,13 @@ Kubernetes generally follows the standard [github pull request](https://help.git
 
 The first difference you'll see is that a bot will begin applying structured labels to your PR.
 
-The bot may also make some helpful suggestions for commands to run in your PR to facilitate review.  
+The bot may also make some helpful suggestions for commands to run in your PR to facilitate review.
 These `/command` options can be entered in comments to trigger auto-labeling and notifications.
 Refer to its [command reference documentation](https://go.k8s.io/bot-commands).
 
 Common new contributor PR issues are:
 
-* Not having correctly signed the CLA ahead of your first PR. See the [CLA page](/CLA.md) for troubleshooting help, in some cases you might need to file a ticket with the CNCF to resolve a CLA problem.  
+* Not having correctly signed the CLA ahead of your first PR. See the [CLA page](/CLA.md) for troubleshooting help, in some cases you might need to file a ticket with the CNCF to resolve a CLA problem.
 * Finding the right SIG or reviewer(s) for the PR (see [Code Review](#code-review) section) and following any SIG or repository specific contributing guidelines (see [Learn about SIGs](first-contribution.md#learn-about-sigs) section)
 * Dealing with test cases which fail on your PR, unrelated to the changes you introduce (see [Test Flakes](/contributors/devel/sig-testing/flaky-tests.md))
 * Not following [scalability good practices](scalability-good-practices.md)
@@ -69,7 +69,7 @@ Common new contributor PR issues are:
 
 ## Code Review
 
-For a brief description of the importance of code review, please read [On Code Review](/contributors/guide/expectations.md#code-review).  
+For a brief description of the importance of code review, please read [On Code Review](/contributors/guide/expectations.md#code-review).
 There are two aspects of code review: giving and receiving.
 
 To make it easier for your PR to receive reviews, consider the reviewers will need you to:
@@ -95,7 +95,7 @@ Note: if your pull request isn't getting enough attention, you can use the [#pr-
 - Make sure you don't include `@mentions` or `fixes` keywords in your git commit messages. These should be included in the PR body instead.
 - When you make a PR for small change (such as fixing a typo, style change, or grammar fix), please squash your commits so that we can maintain a cleaner git history.
 - Make sure you include a clear and detailed PR description explaining the reasons for the changes, and ensuring there is sufficient information for the reviewer to understand your PR.
-- Additional Readings: 
+- Additional Readings:
     - [chris.beams.io/posts/git-commit/](https://chris.beams.io/posts/git-commit/)
     - [github.com/blog/1506-closing-issues-via-pull-requests ](https://github.com/blog/1506-closing-issues-via-pull-requests)
     - [davidwalsh.name/squash-commits-git ](https://davidwalsh.name/squash-commits-git)
@@ -103,7 +103,7 @@ Note: if your pull request isn't getting enough attention, you can use the [#pr-
 
 ## Testing
 
-Testing is the responsibility of all contributors and is in part owned by all SIGs, but is also coordinated by [sig-testing](/sig-testing). 
+Testing is the responsibility of all contributors and is in part owned by all SIGs, but is also coordinated by [sig-testing](/sig-testing).
 Refer to the [Testing Guide](/contributors/devel/sig-testing/testing.md) for more information.
 
 There are multiple types of tests.
@@ -114,7 +114,7 @@ The location of the test code varies with type, as do the specifics of the envir
 * End-to-end ("e2e"): These are broad tests of overall system behavior and coherence.  These are more complicated as they require a functional kubernetes cluster built from the sources to be tested. A separate [document detailing e2e testing](/contributors/devel/sig-testing/e2e-tests.md) and test cases themselves can be found in [kubernetes/test/e2e/](https://git.k8s.io/kubernetes/test/e2e).
 * Conformance: These are a set of testcases, currently a subset of the integration/e2e tests, that the Architecture SIG has approved to define the core set of interoperable features that all Kubernetes deployments must support. For more information on Conformance tests please see the [Conformance Testing](/contributors/devel/sig-architecture/conformance-tests.md) Document.
 
-Continuous integration will run these tests either as pre-submits on PRs, post-submits against master/release branches, or both.  
+Continuous integration will run these tests either as pre-submits on PRs, post-submits against master/release branches, or both.
 The results appear on [testgrid](https://testgrid.k8s.io).
 
 sig-testing is responsible for that official infrastructure and CI.
@@ -146,19 +146,22 @@ or issue. For example, including "This PR was written in part with the assistanc
 "This issue was prepared with the assistance of generative AI," in the PR or issue description
 is sufficient.
 
-Listing AI tooling as a co-author, co-signing commits using an AI tool, or using 
+Listing AI tooling as a co-author, co-signing commits using an AI tool, or using
 the `assisted-by`, `co-developed` or similar commit trailer is not allowed.
 
-All contributions must follow the [contributions policies](/contributors/guide/contributing.md) and use 
+All contributions must follow the [contributions policies](/contributors/guide/contributing.md) and use
 commit messages that align with [the policy](/contributors/guide/pull-requests.md#commit-message-guidelines).
 
 [Large AI generated](/contributors/guide/pull-requests.md#large-or-automatic-edits)
 PRs and AI generated commit messages are not allowed.
 
-Do not leave the first review of AI generated changes to the reviewers. Verify the changes (code review, 
-testing, etc.) before submitting your PR. Reviewers may ask questions about your AI-assisted code, and if 
+Do not leave the first review of AI generated changes to the reviewers. Verify the changes (code review,
+testing, etc.) before submitting your PR. Reviewers may ask questions about your AI-assisted code, and if
 you cannot explain why a change was made, the PR will be closed.
 
 When responding to review or issue comments, you must do so without relying solely on AI tools. Reviewers
 want to engage directly with you, not with generated responses. If you do not engage directly with
 reviewers, the PR or issue will be closed.
+
+Maintainers may reach out if contributions do not follow these guidelines. Repeated violations
+may result in loss of access to the Kubernetes GitHub organizations.
