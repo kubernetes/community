@@ -49,8 +49,8 @@ usergroups:
       - sig-autoscaling
     members:
       - adrianmoisey
+      - emilie358
       - jackfrancis
-      - jmdeal
       - omerap12
       - towca
   - name: sig-cli-leads
