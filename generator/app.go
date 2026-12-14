@@ -52,6 +52,7 @@ const (
 	listTemplate              = "list.tmpl"
 	aliasesTemplate           = "aliases.tmpl"
 	liaisonsTemplate          = "liaisons.tmpl"
+	slackLeadsTemplate        = "slack_leads.tmpl"
 	headerTemplate            = "header.tmpl"
 	annualReportIssueTemplate = "annual-report/github_issue.tmpl"
 	annualReportSIGTemplate   = "annual-report/sig_report.tmpl"
@@ -62,6 +63,7 @@ const (
 	aliasesOutput    = "OWNERS_ALIASES"
 	indexFilename    = "README.md"
 	liaisonsFilename = "liaisons.md"
+	slackLeadsOutput = "communication/slack-config/sigslackleads.yaml"
 
 	beginCustomMarkdown = "<!-- BEGIN CUSTOM CONTENT -->"
 	endCustomMarkdown   = "<!-- END CUSTOM CONTENT -->"
@@ -249,11 +251,14 @@ type Meeting struct {
 
 // Contact represents the various contact points for a group.
 type Contact struct {
-	Slack              string       `yaml:",omitempty"`
-	MailingList        string       `yaml:"mailing_list,omitempty"`
-	PrivateMailingList string       `yaml:"private_mailing_list,omitempty"`
-	GithubTeams        []GithubTeam `yaml:"teams,omitempty"`
-	Liaison            Person       `yaml:"liaison,omitempty"`
+	Slack                     string       `yaml:",omitempty"`
+	SlackUsergroup            string       `yaml:"slack_usergroup,omitempty"`
+	SlackUsergroupDescription string       `yaml:"slack_usergroup_description,omitempty"`
+	SlackUsergroupChannels    []string     `yaml:"slack_usergroup_channels,omitempty"`
+	MailingList               string       `yaml:"mailing_list,omitempty"`
+	PrivateMailingList        string       `yaml:"private_mailing_list,omitempty"`
+	GithubTeams               []GithubTeam `yaml:"teams,omitempty"`
+	Liaison                   Person       `yaml:"liaison,omitempty"`
 }
 
 // GithubTeam represents a specific Github Team.
@@ -1255,6 +1260,17 @@ func main() {
 	fmt.Println("Generating liaisons.md")
 	outputPath = filepath.Join(baseGeneratorDir, liaisonsFilename)
 	err = writeTemplate(filepath.Join(baseGeneratorDir, templateDir, liaisonsTemplate), outputPath, "markdown", ctx)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println("Generating sigslackleads.yaml")
+	outputPath = filepath.Join(baseGeneratorDir, slackLeadsOutput)
+	err = createDirIfNotExists(filepath.Dir(outputPath))
+	if err != nil {
+		log.Fatal(err)
+	}
+	err = writeTemplate(filepath.Join(baseGeneratorDir, templateDir, slackLeadsTemplate), outputPath, "", ctx)
 	if err != nil {
 		log.Fatal(err)
 	}

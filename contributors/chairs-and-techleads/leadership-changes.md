@@ -21,7 +21,11 @@ mailing list. At a minimum, the email should contain:
 - [ ] Once lazy consensus has been achieved, update the following
       files in the respective repos:
   - [ ] [kubernetes/community]: [`sigs.yaml`] and use the [generator doc]
-        to update `README.md` and `OWNERS_ALIASES` files
+        to update `README.md`, `OWNERS_ALIASES`, and SIG lead Slack usergroup
+        files
+  - [ ] [kubernetes/community]: for SIGs, add each new lead's GitHub login and
+        Slack user ID to [`users.yaml`]; the Slack config presubmit fails if a
+        lead is missing
   - [ ] [kubernetes/org]: `OWNERS_ALIASES`, [milestone-maintainers team],
         kubernetes and kubernetes-sigs [team configs]
   - [ ] [kubernetes/enhancements]: `OWNERS_ALIASES`
@@ -40,6 +44,7 @@ administration of the election.
 [member]: /community-membership.md#member
 [`sigs.yaml`]: /sigs.yaml
 [generator doc]: /generator
+[`users.yaml`]: /communication/slack-config/users.yaml
 [kubernetes/community]: https://github.com/kubernetes/community
 [kubernetes/org]: https://github.com/kubernetes/org
 [kubernetes/enhancements]: https://github.com/kubernetes/enhancements
