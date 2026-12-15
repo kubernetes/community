@@ -54,7 +54,6 @@ usergroups:
       - release-management
       - sig-release
     members:
-      - puerco
       - cjcullen
       - enj
       - joelsmith
