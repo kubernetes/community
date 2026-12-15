@@ -3049,6 +3049,7 @@ sigs:
           - https://raw.githubusercontent.com/kubernetes-sigs/kube-scheduler-wasm-extension/main/OWNERS
       - name: kueue
         owners:
+          - https://raw.githubusercontent.com/kubernetes-sigs/kueue-addons/main/OWNERS
           - https://raw.githubusercontent.com/kubernetes-sigs/kueue/main/OWNERS
         leads:
           - github: mimowo
