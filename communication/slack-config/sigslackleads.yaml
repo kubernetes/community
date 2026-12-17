@@ -150,6 +150,7 @@ usergroups:
       - sig-multicluster
     members:
       - jeremyot
+      - kahirokunn
       - lauralorenz
       - skitt
   - name: sig-network-leads
