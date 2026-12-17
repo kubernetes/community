@@ -290,6 +290,7 @@ channels:
   - name: kube-state-metrics
   - name: kube-vip
   - name: kube-vm-operator
+    archived: true
   - name: kubeadm
   - name: kubeadm-cn
   - name: kubeaid
