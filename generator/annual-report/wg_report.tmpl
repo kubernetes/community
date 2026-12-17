@@ -32,11 +32,10 @@ Operational tasks in [wg-governance.md]:
 - [ ] WG leads in [sigs.yaml] are accurate and active, and updated if needed
 - [ ] Meeting notes and recordings for {{lastYear}} are linked from [README.md] and updated/uploaded if needed
 - [ ] Updates provided to sponsoring SIGs in {{lastYear}}
-      - [$sig-name](https://git.k8s.io/community/$sig-id/)
-        - links to email, meeting notes, slides, or recordings, etc
-      - [$sig-name](https://git.k8s.io/community/$sig-id/)
-        - links to email, meeting notes, slides, or recordings, etc
-      -
+{{- range .StakeholderSIGs }}
+  - [SIG {{.}}](https://git.k8s.io/community/{{.DirName}}/)
+    - Link to the update (email, meeting notes, slides, or recording).
+{{- end }}
 
 [wg-governance.md]: https://git.k8s.io/community/committee-steering/governance/wg-governance.md
 [README.md]: https://git.k8s.io/community/{{.Dir}}/README.md
