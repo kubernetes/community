@@ -2628,6 +2628,9 @@ sigs:
         github: elmiko
         name: Michael McCune
     subprojects:
+      - name: accelerator-health-engine
+        owners:
+          - https://raw.githubusercontent.com/kubernetes-sigs/accelerator-health-engine/refs/heads/main/OWNERS
       - name: ci-testing
         contact:
           mailing_list: https://groups.google.com/a/kubernetes.io/g/sig-node-ci
