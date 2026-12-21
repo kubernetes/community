@@ -63,6 +63,9 @@ The following [working groups][working-group-definition] are sponsored by sig-no
 ## Subprojects
 
 The following [subprojects][subproject-definition] are owned by sig-node:
+### accelerator-health-engine
+- **Owners:**
+  - [kubernetes-sigs/accelerator-health-engine/heads/main](https://github.com/kubernetes-sigs/accelerator-health-engine/blob/refs/heads/main/OWNERS)
 ### ci-testing
 - **Owners:**
   - [kubernetes/kubernetes/test/e2e/common](https://github.com/kubernetes/kubernetes/blob/master/test/e2e/common/OWNERS)
