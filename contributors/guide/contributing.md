@@ -152,16 +152,19 @@ the `assisted-by`, `co-developed` or similar commit trailer is not allowed.
 All contributions must follow the [contributions policies](/contributors/guide/contributing.md) and use
 commit messages that align with [the policy](/contributors/guide/pull-requests.md#commit-message-guidelines).
 
-[Large AI generated](/contributors/guide/pull-requests.md#large-or-automatic-edits)
-PRs and AI generated commit messages are not allowed.
+AI generated PR and issue descriptions,
+[code changes](/contributors/guide/pull-requests.md#large-or-automatic-edits),
+commit messages and comments are not allowed. If you are collaborating with AI do not copy
+and paste such content from it directly, especially if its large. Keep it short and concise
+and allow other humans to quickly review this content.
 
 Do not leave the first review of AI generated changes to the reviewers. Verify the changes (code review,
 testing, etc.) before submitting your PR. Reviewers may ask questions about your AI-assisted code, and if
 you cannot explain why a change was made, the PR will be closed.
 
-When responding to review or issue comments, you must do so without relying solely on AI tools. Reviewers
-want to engage directly with you, not with generated responses. If you do not engage directly with
-reviewers, the PR or issue will be closed.
+Avoid opening PRs or issues, responding to reviews or comments, through the identity of a human
+author's GitHub account with AI. Reviewers want to engage directly with you, not with generated responses.
+If you do not engage directly with reviewers, the PR or issue will be closed.
 
 Maintainers may reach out if contributions do not follow these guidelines. Repeated violations
 may result in loss of access to the Kubernetes GitHub organizations.
