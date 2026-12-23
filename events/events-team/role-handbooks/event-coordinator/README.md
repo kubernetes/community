@@ -78,10 +78,10 @@ your shadows, and the [registration team]. Ask one of the [SIG Contributor
 Experience leads] to sign off on the PR.
 
 
-[best-practices.md]: ./best-practices.md
+[best-practices.md]: ../../best-practices.md
 [SIG Contributor Experience leads]: /sig-contributor-experience/README.md#leadership
 [SIG Contributor Experience calendar]: https://calendar.google.com/calendar/embed?src=c8bafef04s12ra0gkqql6fchjc%40group.calendar.google.com&ctz=America%2FDetroit
-[events marketing team]: ./marketing/README.md
+[events marketing team]: ../comms/README.md
 [groups.yaml]: https://git.k8s.io/k8s.io/groups/groups.yaml
 [k8s.io repo]: https://git.k8s.io/k8s.io
-[registration team]: ./registration/README.md
+[registration team]: ../../contributor-summit/registration/README.md

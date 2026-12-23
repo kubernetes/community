@@ -15,7 +15,7 @@ The list of roles and duties can be found [here](https://git.k8s.io/sig-release/
 ## Contributor Summit Planning
 The Content subteam creates in person and virtual experiences for new and current contributors to come learn, share and collaborate. 
 
-The list of roles and duties can be found [here](https://github.com/kubernetes/community/tree/master/events/events-team/content)
+The list of roles and duties can be found [here](https://github.com/kubernetes/community/tree/master/events/events-team/contributor-summit/content)
 
 ## Contributor/Community Repository Triage
 The contributor/community repository triage team exist to speed up management of issues and PRs under k/community repository
