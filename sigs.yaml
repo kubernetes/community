@@ -809,6 +809,15 @@ sigs:
       - name: model-serving-signals
         owners:
           - https://raw.githubusercontent.com/kubernetes-sigs/model-serving-signals/main/OWNERS
+        meetings:
+          - description: Model Serving Signals Meeting
+            day: Monday
+            time: "9:00"
+            tz: PT (Pacific Time)
+            frequency: biweekly starting Monday Jan 11, 2027 (30 minutes)
+            url: TBD
+            archive_url: TBD
+            calendar_url: TBD
       - name: vertical-pod-autoscaler
         contact:
           slack: vertical-pod-autoscaler

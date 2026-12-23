@@ -94,6 +94,9 @@ The following [subprojects][subproject-definition] are owned by sig-autoscaling:
 ### model-serving-signals
 - **Owners:**
   - [kubernetes-sigs/model-serving-signals](https://github.com/kubernetes-sigs/model-serving-signals/blob/main/OWNERS)
+- **Meetings:**
+  - Model Serving Signals Meeting ([calendar](TBD)): [Mondays at 9:00 PT (Pacific Time)](TBD) (biweekly starting Monday Jan 11, 2027 (30 minutes)). [Convert to your timezone](http://www.thetimezoneconverter.com/?t=9%3A00&tz=PT%20%28Pacific%20Time%29).
+    - [Meeting notes and Agenda](TBD).
 ### vertical-pod-autoscaler
 - **Owners:**
   - [kubernetes/autoscaler/vertical-pod-autoscaler](https://github.com/kubernetes/autoscaler/blob/master/vertical-pod-autoscaler/OWNERS)
