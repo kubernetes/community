@@ -2,6 +2,7 @@
 # This includes archived channels, which are marked with `archived: true`.
 
 channels:
+  - name: accelerator-healthcheck-recovery #this channel is for ahr project which is a subproject of sig-node
   - name: aicr
   - name: africa-dev
   - name: agent-sandbox
