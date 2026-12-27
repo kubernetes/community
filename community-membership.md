@@ -205,7 +205,9 @@ The [SIG Governance][sig-governance-subproject-lead] mentions in details the res
 
 The [SIG Governance][sig-governance-subproject-owner] mentions in details the responsibilities of a Subproject Owner.
 
-## Inactive members
+## Removing members
+
+### Inactive members
 
 _Members are continuously active contributors in the community._
 
@@ -223,7 +225,7 @@ go through the org membership process again after re-familiarizing themselves
 with the current state.
 
 
-### How inactivity is measured
+#### How inactivity is measured
 
 Inactive members are defined as members of one of the Kubernetes Organizations
 with **no** contributions across any organization within 12 months. This is
@@ -237,6 +239,18 @@ issue to quickly be re-instated.
 After an extended period away from the project with no activity
 those members would need to re-familiarize themselves with the current state
 before being able to contribute effectively.
+
+### Unaccepted invitations
+
+New members who haven't accepted their GitHub invitation are periodically
+removed. To join after that, they need to go through the org membership process
+again.
+
+### Deleted and renamed accounts
+
+Members whose GitHub account no longer exists are removed. Members who change
+their GitHub username can open a PR against the kubernetes/org repo that replaces
+the old username with the new one.
 
 
 [code reviews]: /contributors/guide/expectations.md#code-review
