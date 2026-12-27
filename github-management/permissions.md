@@ -149,6 +149,10 @@ Guidelines on how to create and structure teams are described below:
 To rename a team, add the `previously: <old-team-name>` field to the team
 and rename the `name` of the team to the new name.
 
+**Emptying a team**:
+
+Remove a team when it has no members or child teams left.
+
 **Creating a team**:
 
 - Unless a member is part of the [@kubernetes/owners] team, they needed to be
@@ -160,8 +164,8 @@ and rename the `name` of the team to the new name.
 #### Process
 
 A new team can be created or a member can be added to a team by
-creating a PR against the [kubernetes/org] repo. The PR must be
-approved by the relevant `OWNERS` or the SIG leads.
+creating a PR against the [kubernetes/org] repo. The PR must say why the
+change is needed, and be approved by the relevant `OWNERS` or the SIG leads.
 
 For example, addition of a member to `foo-maintainers` must be approved
 by the `OWNERS` of the repo `foo` or the leads of the SIG associated
