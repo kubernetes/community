@@ -79,18 +79,8 @@ Suggestions on how to migrate an existing repository are described below.
 
 ## Licensing Guidance
 
-Section 11 of the [CNCF Charter] provides guidance on how to license code and
-documentation owned by the CNCF projects. However, it doesn't explicitly cover
-situations where a repo may have mixed content (such as repos that contain both
-code and documentation living alongside each other).
-
-For clarity, here is the guidance for Kubernetes GitHub organizations:
-- If a repo contains only code, it should be licensed under the
-  [Apache License, Version 2.0].
-- If a repo contains only documentation, it should be licensed under the
-  [Creative Commons Attribution 4.0 International License].
-- If a repo contains both code and documentation, it should be licensed under
-  the [Apache License, Version 2.0].
+See [Licensing Guidance](kubernetes-repositories.md#licensing-guidance) in the
+Kubernetes Repository Guidelines.
 
 ## Team Guidance
 
@@ -229,6 +219,3 @@ https://help.github.com/articles/archiving-a-github-repository/
 [membership request]: https://github.com/kubernetes/org/issues/new?template=membership.yml
 [SIG Repository]: /github-management/kubernetes-repositories.md#sig-repositories
 [template repo]: https://help.github.com/en/articles/creating-a-repository-from-a-template
-[CNCF Charter]: https://github.com/cncf/foundation/blob/main/charter.md
-[Apache License, Version 2.0]: https://www.apache.org/licenses/LICENSE-2.0
-[Creative Commons Attribution 4.0 International License]: https://creativecommons.org/licenses/by/4.0/

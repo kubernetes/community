@@ -22,6 +22,7 @@ against the kubernetes/org repo.
 - [Core Repositories](#core-repositories)
   * [Goals](#goals-2)
   * [Rules](#rules-1)
+- [Licensing Guidance](#licensing-guidance)
 - [Maintenance Mode](#maintenance-mode)
   * [Roadmap](#roadmap)
   * [How-tos](#how-tos)
@@ -47,8 +48,7 @@ logistically difficult, so associated repositories should be easier.
 ### Rules
 
    * Must adopt the Kubernetes Code of Conduct statement in their repo.
-   * All code projects use the Apache License version 2.0. Documentation
-     repositories must use the Creative Commons License version 4.0.
+   * Must follow the [licensing guidance](#licensing-guidance).
    * Must adopt the CNCF CLA bot automation for pull requests.
 
 
@@ -77,8 +77,7 @@ from a central body (e.g. steering committee or sig-architecture)
      `k8s-sig-api-machinery`.  (Added through the *Manage topics* link on the
 repo page.)
    * Must adopt the Kubernetes Code of Conduct
-   * All code projects use the Apache License version 2.0. Documentation
-     repositories must use the Creative Commons License version 4.0.
+   * Must follow the [licensing guidance](#licensing-guidance).
    * Must adopt the CNCF CLA bot, merge bot and Kubernetes PR commands/bots.
    * All OWNERS of the project must also be active SIG members.
    * Must be approved by the process spelled out in the SIG's charter and a
@@ -147,13 +146,27 @@ ecosystem. Carries the endorsement of the Kubernetes community.
 
    * Must live under `github.com/kubernetes/<project-name>`
    * Must adopt the Kubernetes Code of Conduct
-   * All code projects use the Apache Licence version 2.0. Documentation
-     repositories must use the Creative Commons License version 4.0.
+   * Must follow the [licensing guidance](#licensing-guidance).
    * Must adopt the CNCF CLA bot
    * Must adopt all Kubernetes automation (e.g. /lgtm, etc)
    * All OWNERS must be members of standing as defined by ability to vote in
      Kubernetes steering committee elections. in the Kubernetes community
    * Repository must be approved by SIG-Architecture
+
+## Licensing Guidance
+
+Section 11 of the [CNCF Charter] provides guidance on how to license code and
+documentation owned by the CNCF projects. However, it doesn't explicitly cover
+situations where a repo may have mixed content (such as repos that contain both
+code and documentation living alongside each other).
+
+For clarity, here is the guidance for Kubernetes GitHub organizations:
+- If a repo contains only code, it should be licensed under the
+  [Apache License, Version 2.0].
+- If a repo contains only documentation, it should be licensed under the
+  [Creative Commons Attribution 4.0 International License].
+- If a repo contains both code and documentation, it should be licensed under
+  the [Apache License, Version 2.0].
 
 ## Maintenance Mode
 
@@ -250,3 +263,7 @@ owned by the authors of Kubernetes.
 
 Note that you should _never_ modify or remove a third party's copyright notice if
 you are not authorized by them to do so.
+
+[CNCF Charter]: https://github.com/cncf/foundation/blob/main/charter.md
+[Apache License, Version 2.0]: https://www.apache.org/licenses/LICENSE-2.0
+[Creative Commons Attribution 4.0 International License]: https://creativecommons.org/licenses/by/4.0/
