@@ -54,6 +54,13 @@ commands are restricted to org members.
 Org membership is granted as a part of becoming a member of the Kubernetes
 community as defined in the [community membership] document.
 
+### Organization Roles
+
+[Organization roles], such as security manager, grant a permission across every
+repository in an organization. Roles are assigned to teams, not to individuals,
+and must be approved by the [GitHub Administration Team]. See
+[how to assign a role][assign role] in the [kubernetes/org] config.
+
 ## Repository Level Permissions
 
 GitHub provides several [access levels][repo permissions] to a repository. The
@@ -171,9 +178,12 @@ For example, addition of a member to `foo-maintainers` must be approved
 by the `OWNERS` of the repo `foo` or the leads of the SIG associated
 with the repo.
 
+[assign role]: https://git.k8s.io/org/admin/README.md#organization-roles
 [bot commands]: https://go.k8s.io/bot-commands
 [community membership]: /community-membership.md
 [GitHub Administration Team]: /github-management/README.md#github-administration-team
+[Organization roles]:
+https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles
 [org permissions]:
 https://help.github.com/articles/permission-levels-for-an-organization/
 [@kubernetes/owners]: https://github.com/orgs/kubernetes/teams/owners
