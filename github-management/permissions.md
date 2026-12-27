@@ -158,7 +158,9 @@ and rename the `name` of the team to the new name.
 
 **Emptying a team**:
 
-Remove a team when it has no members or child teams left.
+Remove a team when it has no members or child teams left, unless it is meant to
+be empty between uses, such as a team that is only filled during release windows.
+Say so in a comment in the config.
 
 **Creating a team**:
 
