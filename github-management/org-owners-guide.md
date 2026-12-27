@@ -150,7 +150,9 @@ a new repository are described below.
   `k8s-sig-<sig-name-repo-belongs-to>` using *Topics* under the
   Repository section of the org-level settings page.
   * Create a PR against [kubernetes/org] to add teams as per the [team guidance](permissions.md#team-guidance)
-  for alloting repo admin and write access.
+  for alloting repo admin and write access. Include the repository name pattern in
+  [`config/restrictions.yaml`](https://git.k8s.io/org/config/restrictions.yaml)
+  under the appropriate SIG path restriction.
   * Once the above PR is merged and the postsubmit has run, the new GitHub teams
   will be created and should have access automatically assiged by peribolos.
   * Ask the author of the repo creation request to add the repo
@@ -163,14 +165,19 @@ from the above procedure:
 
   * The repository **must** have an initial empty commit. The contents of the
   repo will be populated from staging by the [publishing-bot].
-  * Grant the [@kubernetes/stage-bots] team admin access to the repo.
-  * Setup branch protection and enable access to the
-  `stage-bots` team by adding the repo in
-  [`prow/config.yaml`](https://git.k8s.io/test-infra/config/prow/config.yaml). See
-  [kubernetes/test-infra#9292](https://github.com/kubernetes/test-infra/pull/9292)
-  for an example.
+  * Instead of adding new teams, grant the [@kubernetes/stage-bots] team admin
+  access to the repo in
+  [`config/kubernetes/org.yaml`](https://git.k8s.io/org/config/kubernetes/org.yaml),
+  and include the repo under `kubernetes/org.yaml` in
+  [`config/restrictions.yaml`](https://git.k8s.io/org/config/restrictions.yaml).
+  * In [kubernetes/test-infra], add the repo next to the existing staging repos in:
+    * [`config/prow/config.yaml`](https://git.k8s.io/test-infra/config/prow/config.yaml):
+    branch protection that restricts pushes to `stage-bots`, and the Tide
+    `excludedRepos` list.
+    * [`config/prow/plugins.yaml`](https://git.k8s.io/test-infra/config/prow/plugins.yaml):
+    `blockades`, and `slack.mergewarnings` if the owning SIG has an entry there.
   * Once the repo has been created, add the repo to
-  [`hack/fetch-all-latest-and-push.sh`](https://git.k8s.io/publishing-bot/hack/fetch-all-latest-and-push.sh)
+  [`hack/repos.sh`](https://git.k8s.io/publishing-bot/hack/repos.sh)
   in the [publishing-bot] repo.
 
 ### Migrating Existing Repositories
@@ -191,9 +198,10 @@ steps:
   * All external collaborators are removed
   * All webhooks, apps, integrations or services are removed
   * GitHub Pages are disabled
-  * Remove all teams associated with the repo
+  * Remove all teams associated with the repo, and its entry in
+    [`config/restrictions.yaml`](https://git.k8s.io/org/config/restrictions.yaml)
   * The repo is marked as archived using [GitHub's archive feature]
-  * Remove the repo from [sigs.yaml]
+  * Remove the repo from [`sigs.yaml`](/sigs.yaml)
   * The removal is announced on the kubernetes-dev mailing list and community
     meeting
 
@@ -210,6 +218,7 @@ and no additional activity, it can be completely deleted.
 https://help.github.com/articles/archiving-a-github-repository/
 [@kubernetes/owners]: https://github.com/orgs/kubernetes/teams/owners
 [kubernetes/org]: https://github.com/kubernetes/org
+[kubernetes/test-infra]: https://github.com/kubernetes/test-infra
 [publishing-bot]: https://github.com/kubernetes/publishing-bot
 [@kubernetes/stage-bots]: https://github.com/orgs/kubernetes/teams/stage-bots
 [kubernetes-purgatory]: https://github.com/kubernetes-purgatory
