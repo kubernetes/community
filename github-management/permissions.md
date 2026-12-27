@@ -56,8 +56,9 @@ community as defined in the [community membership] document.
 
 ## Repository Level Permissions
 
-GitHub provides [three access levels][repo permissions] to a repository: admin,
-write, and read.
+GitHub provides several [access levels][repo permissions] to a repository. The
+ones we use are described below. Request the lowest level that covers what is
+needed.
 
 ### Admin
 
@@ -73,6 +74,15 @@ creating a release may still need this level of access.
 
 <!--- TODO(cblecker): Define specific roles that need this. -->
 
+### Maintain
+
+Maintain access includes write access, and also allows editing the repository's
+description and topics, limiting interactions, and pushing to protected branches.
+It doesn't allow managing access to the repository or deleting it.
+
+This is not the level granted to the `foo-maintainers` teams described in
+[Team Guidance](#team-guidance), which get write access.
+
 ### Write
 
 Providing direct write access to a repository exposes a number of settings that
@@ -85,6 +95,12 @@ While users with write access cannot override branch protection settings and
 manually merge PRs, they can manually apply labels like `lgtm`/`approve`,
 bypassing normal processes. Write access is being phased out as the majority
 of actions are implemented via automation.
+
+### Triage
+
+Triage access allows managing issues and PRs without being able to push code.
+This includes assigning, labeling, and closing them. As with write access, labels
+like `lgtm`/`approve` can be applied manually, so grant it with the same care.
 
 ### Read
 
