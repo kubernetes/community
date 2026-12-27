@@ -40,4 +40,4 @@ To report any sensitive information, please email the private github@kubernetes.
 [@kubernetes/owners]: https://github.com/orgs/kubernetes/teams/owners
 [kubernetes/test-infra]: https://github.com/kubernetes/test-infra/issues
 [test-infra on-call]: https://go.k8s.io/oncall
-[team guidance]: /github-management/org-owners-guide.md#team-guidance
+[team guidance]: /github-management/permissions.md#team-guidance

@@ -45,14 +45,7 @@ the prospective new member, and to validate the work they are doing.
 We do however, have to validate that the sponsor's credentials meet the standard
 required to be eligible to sponsor a new member. These requirements are:
 
-- Sponsors must be a member of the org they are attempting to sponsor for.
-
-  For example, if the membership being requested is for kubernetes-sigs,
-  then the sponsor should be a member of either that org, or main Kubernetes
-  org (as members of the main org have implicit membership in other orgs).
-
-- Sponsors must be a reviewer or approver in at least one OWNERS file in
-  either the [Kubernetes GitHub org] or the org they are sponsoring for.
+- Sponsors must be eligible under the [membership requirements].
 
 - Sponsors must be from multiple member companies to demonstrate integration
   across community
@@ -111,4 +104,4 @@ or the GitHub administration team.
 [community membership]: /community-membership.md
 [k-dev]: https://groups.google.com/a/kubernetes.io/group/dev
 [kubernetes/org]: https://git.k8s.io/org/
-[Kubernetes GitHub org]: https://github.com/kubernetes
+[membership requirements]: /community-membership.md#requirements

@@ -65,7 +65,7 @@ Suggestions on how to migrate an existing repository are described below.
     `k8s-sig-<sig-name-repo-belongs-to>` using *Topics* under the
     Repository section of the org-level settings page.
   * Create a PR against [kubernetes/org] to add github teams as per the
-    [team guidance](#team-guidance) for allotting repo admin and write access.
+    [team guidance](permissions.md#team-guidance) for allotting repo admin and write access.
     Include the repository name pattern in [`config/restrictions.yaml`](https://github.com/kubernetes/org/blob/main/config/restrictions.yaml) under
     the appropriate SIG path restriction.
   * Verify that all users listed for admin or write access are members of the
@@ -79,76 +79,12 @@ Suggestions on how to migrate an existing repository are described below.
 
 ## Licensing Guidance
 
-Section 11 of the [CNCF Charter] provides guidance on how to license code and
-documentation owned by the CNCF projects. However, it doesn't explicitly cover
-situations where a repo may have mixed content (such as repos that contain both
-code and documentation living alongside each other).
-
-For clarity, here is the guidance for Kubernetes GitHub organizations:
-- If a repo contains only code, it should be licensed under the
-  [Apache License, Version 2.0].
-- If a repo contains only documentation, it should be licensed under the
-  [Creative Commons Attribution 4.0 International License].
-- If a repo contains both code and documentation, it should be licensed under
-  the [Apache License, Version 2.0].
+See [Licensing Guidance](kubernetes-repositories.md#licensing-guidance) in the
+Kubernetes Repository Guidelines.
 
 ## Team Guidance
 
-### Nomenclature
-
-Each organization should have the following teams:
-
-- teams for each repo `foo`
-  - `foo-admins`: granted admin access to the `foo` repo
-  - `foo-maintainers`: granted write access to the `foo` repo
-  - `foo-reviewers`: granted read access to the `foo` repo; intended to be used
-    as a notification mechanism for interested/active contributors for the `foo`
-    repo
-- a `bots` team
-  - should contain bots such as @k8s-ci-robot and @thelinuxfoundation that are
-    necessary for org and repo automation
-- an `owners` team
-  - should be populated by everyone who has `owner` privileges to the org
-  - gives users the opportunity to ping owners as a group rather than having to
-    search for individuals
-
-**NB**: Not all organizations in use today currently follow this team guidance.
-We are looking to coalesce existing teams towards this model, and use this model
-for all orgs going forward.  Notable discrepancies at the moment:
-
-- `foo-reviewers` teams are considered a historical subset of
-  `kubernetes-sig-foo-pr-reviews` teams and are intended mostly as a fallback
-  notification mechanism when requested reviewers are being unresponsive.
-  Ideally OWNERS files can be used in lieu of these teams.
-
-### Structure and Process
-
-Guidelines on how to create and structure teams are described below:
-
-#### Structure
-
-**Renaming a team**:
-
-To rename a team, add the `previously: <old-team-name>` field to the team
-and rename the `name` of the team to the new name.
-
-**Creating a team**:
-
-- Unless a member is part of the [@kubernetes/owners] team, they needed to be
-  added to the `members` list in the team. Members of the
-  [@kubernetes/owners] team *must* be added to the `maintainers` list because
-  of how the GitHub API works.
-- The `privacy` of a team *must* be `closed`.
-
-#### Process
-
-A new team can be created or a member can be added to a team by
-creating a PR against the [kubernetes/org] repo. The PR must be
-approved by the relevant `OWNERS` or the SIG leads.
-
-For example, addition of a member to `foo-maintainers` must be approved
-by the `OWNERS` of the repo `foo` or the leads of the SIG associated
-with the repo.
+See [Team Guidance](permissions.md#team-guidance) in GitHub Permissions.
 
 ## Project Board Guidance
 
@@ -213,8 +149,10 @@ a new repository are described below.
   * If the repo is a [SIG Repository], add a new topic of the form
   `k8s-sig-<sig-name-repo-belongs-to>` using *Topics* under the
   Repository section of the org-level settings page.
-  * Create a PR against [kubernetes/org] to add teams as per the [team guidance](#team-guidance)
-  for alloting repo admin and write access.
+  * Create a PR against [kubernetes/org] to add teams as per the [team guidance](permissions.md#team-guidance)
+  for alloting repo admin and write access. Include the repository name pattern in
+  [`config/restrictions.yaml`](https://git.k8s.io/org/config/restrictions.yaml)
+  under the appropriate SIG path restriction.
   * Once the above PR is merged and the postsubmit has run, the new GitHub teams
   will be created and should have access automatically assiged by peribolos.
   * Ask the author of the repo creation request to add the repo
@@ -227,14 +165,19 @@ from the above procedure:
 
   * The repository **must** have an initial empty commit. The contents of the
   repo will be populated from staging by the [publishing-bot].
-  * Grant the [@kubernetes/stage-bots] team admin access to the repo.
-  * Setup branch protection and enable access to the
-  `stage-bots` team by adding the repo in
-  [`prow/config.yaml`](https://git.k8s.io/test-infra/config/prow/config.yaml). See
-  [kubernetes/test-infra#9292](https://github.com/kubernetes/test-infra/pull/9292)
-  for an example.
+  * Instead of adding new teams, grant the [@kubernetes/stage-bots] team admin
+  access to the repo in
+  [`config/kubernetes/org.yaml`](https://git.k8s.io/org/config/kubernetes/org.yaml),
+  and include the repo under `kubernetes/org.yaml` in
+  [`config/restrictions.yaml`](https://git.k8s.io/org/config/restrictions.yaml).
+  * In [kubernetes/test-infra], add the repo next to the existing staging repos in:
+    * [`config/prow/config.yaml`](https://git.k8s.io/test-infra/config/prow/config.yaml):
+    branch protection that restricts pushes to `stage-bots`, and the Tide
+    `excludedRepos` list.
+    * [`config/prow/plugins.yaml`](https://git.k8s.io/test-infra/config/prow/plugins.yaml):
+    `blockades`, and `slack.mergewarnings` if the owning SIG has an entry there.
   * Once the repo has been created, add the repo to
-  [`hack/fetch-all-latest-and-push.sh`](https://git.k8s.io/publishing-bot/hack/fetch-all-latest-and-push.sh)
+  [`hack/repos.sh`](https://git.k8s.io/publishing-bot/hack/repos.sh)
   in the [publishing-bot] repo.
 
 ### Migrating Existing Repositories
@@ -255,9 +198,10 @@ steps:
   * All external collaborators are removed
   * All webhooks, apps, integrations or services are removed
   * GitHub Pages are disabled
-  * Remove all teams associated with the repo
+  * Remove all teams associated with the repo, and its entry in
+    [`config/restrictions.yaml`](https://git.k8s.io/org/config/restrictions.yaml)
   * The repo is marked as archived using [GitHub's archive feature]
-  * Remove the repo from [sigs.yaml]
+  * Remove the repo from [`sigs.yaml`](/sigs.yaml)
   * The removal is announced on the kubernetes-dev mailing list and community
     meeting
 
@@ -274,6 +218,7 @@ and no additional activity, it can be completely deleted.
 https://help.github.com/articles/archiving-a-github-repository/
 [@kubernetes/owners]: https://github.com/orgs/kubernetes/teams/owners
 [kubernetes/org]: https://github.com/kubernetes/org
+[kubernetes/test-infra]: https://github.com/kubernetes/test-infra
 [publishing-bot]: https://github.com/kubernetes/publishing-bot
 [@kubernetes/stage-bots]: https://github.com/orgs/kubernetes/teams/stage-bots
 [kubernetes-purgatory]: https://github.com/kubernetes-purgatory
@@ -283,6 +228,3 @@ https://help.github.com/articles/archiving-a-github-repository/
 [membership request]: https://github.com/kubernetes/org/issues/new?template=membership.yml
 [SIG Repository]: /github-management/kubernetes-repositories.md#sig-repositories
 [template repo]: https://help.github.com/en/articles/creating-a-repository-from-a-template
-[CNCF Charter]: https://github.com/cncf/foundation/blob/main/charter.md
-[Apache License, Version 2.0]: https://www.apache.org/licenses/LICENSE-2.0
-[Creative Commons Attribution 4.0 International License]: https://creativecommons.org/licenses/by/4.0/

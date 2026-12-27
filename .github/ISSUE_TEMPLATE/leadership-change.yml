@@ -48,6 +48,7 @@ body:
     label: "Onboarding / Offboarding tasks:"
     options:
     - label: Updated [sigs.yaml](https://git.k8s.io/community/sigs.yaml) and associated [generated files](https://git.k8s.io/community/generator) (ran `make`). **NOTE:** If offboarding, remember to add to emeritus.
+    - label: For SIGs, added the GitHub login and Slack user ID of each new lead to [users.yaml](https://git.k8s.io/community/communication/slack-config/users.yaml). The Slack config presubmit fails if a lead is missing.
     - label: Updated [OWNERS_ALIASES](https://git.k8s.io/org/OWNERS_ALIASES) in [kubernetes/org](https://git.k8s.io/org/).
     - label: Updated [milestone maintainers team](https://git.k8s.io/org/config/kubernetes/sig-release/teams.yaml) in [kubernetes/org](https://git.k8s.io/org/).
     - label: Checked for and updated any other potential teams in [kubernetes/org](https://git.k8s.io/org/).

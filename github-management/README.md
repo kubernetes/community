@@ -69,6 +69,7 @@ project
 
 | Name | Description |
 | :--: | :---------: |
+| [etcd-io](https://github.com/etcd-io) | etcd and related projects |
 | [kubernetes](https://github.com/kubernetes) | Core |
 | [kubernetes-client](https://github.com/kubernetes-client) | API Client Libraries |
 | [kubernetes-csi](https://github.com/kubernetes-csi) | Container Storage Interface Components |

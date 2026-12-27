@@ -1,5 +1,8 @@
 # GitHub Permissions
 
+This document is for people requesting access to a repository or team, and for
+people reviewing those requests.
+
 GitHub provides a limited permissions model for organizations and repositories.
 It lacks granularity, and for the most part is "all or nothing". This doesn't
 scale well with the size and velocity of the Kubernetes project.
@@ -51,10 +54,18 @@ commands are restricted to org members.
 Org membership is granted as a part of becoming a member of the Kubernetes
 community as defined in the [community membership] document.
 
+### Organization Roles
+
+[Organization roles], such as security manager, grant a permission across every
+repository in an organization. Roles are assigned to teams, not to individuals,
+and must be approved by the [GitHub Administration Team]. See
+[how to assign a role][assign role] in the [kubernetes/org] config.
+
 ## Repository Level Permissions
 
-GitHub provides [three access levels][repo permissions] to a repository: admin,
-write, and read.
+GitHub provides several [access levels][repo permissions] to a repository. The
+ones we use are described below. Request the lowest level that covers what is
+needed.
 
 ### Admin
 
@@ -70,6 +81,15 @@ creating a release may still need this level of access.
 
 <!--- TODO(cblecker): Define specific roles that need this. -->
 
+### Maintain
+
+Maintain access includes write access, and also allows editing the repository's
+description and topics, limiting interactions, and pushing to protected branches.
+It doesn't allow managing access to the repository or deleting it.
+
+This is not the level granted to the `foo-maintainers` teams described in
+[Team Guidance](#team-guidance), which get write access.
+
 ### Write
 
 Providing direct write access to a repository exposes a number of settings that
@@ -83,6 +103,12 @@ manually merge PRs, they can manually apply labels like `lgtm`/`approve`,
 bypassing normal processes. Write access is being phased out as the majority
 of actions are implemented via automation.
 
+### Triage
+
+Triage access allows managing issues and PRs without being able to push code.
+This includes assigning, labeling, and closing them. As with write access, labels
+like `lgtm`/`approve` can be applied manually, so grant it with the same care.
+
 ### Read
 
 This is the default level of access that is provided to org members on every
@@ -90,12 +116,80 @@ repo in the organization. Read access allows you to be assigned issues and PRs
 in the repository, but that's about it. It is provided by default to every
 member in the organization.
 
+## Team Guidance
 
+### Nomenclature
+
+Each organization should have the following teams:
+
+- teams for each repo `foo`
+  - `foo-admins`: granted admin access to the `foo` repo
+  - `foo-maintainers`: granted write access to the `foo` repo
+  - `foo-reviewers`: granted read access to the `foo` repo; intended to be used
+    as a notification mechanism for interested/active contributors for the `foo`
+    repo
+- a `bots` team
+  - should contain bots such as @k8s-ci-robot and @thelinuxfoundation that are
+    necessary for org and repo automation
+- an `owners` team
+  - should be populated by everyone who has `owner` privileges to the org
+  - gives users the opportunity to ping owners as a group rather than having to
+    search for individuals
+
+**NB**: Not all organizations in use today currently follow this team guidance.
+We are looking to coalesce existing teams towards this model, and use this model
+for all orgs going forward.  Notable discrepancies at the moment:
+
+- `foo-reviewers` teams are considered a historical subset of
+  `kubernetes-sig-foo-pr-reviews` teams and are intended mostly as a fallback
+  notification mechanism when requested reviewers are being unresponsive.
+  Ideally OWNERS files can be used in lieu of these teams.
+
+### Structure and Process
+
+Guidelines on how to create and structure teams are described below:
+
+#### Structure
+
+**Renaming a team**:
+
+To rename a team, add the `previously: <old-team-name>` field to the team
+and rename the `name` of the team to the new name.
+
+**Emptying a team**:
+
+Remove a team when it has no members or child teams left, unless it is meant to
+be empty between uses, such as a team that is only filled during release windows.
+Say so in a comment in the config.
+
+**Creating a team**:
+
+- Unless a member is part of the [@kubernetes/owners] team, they needed to be
+  added to the `members` list in the team. Members of the
+  [@kubernetes/owners] team *must* be added to the `maintainers` list because
+  of how the GitHub API works.
+- The `privacy` of a team *must* be `closed`.
+
+#### Process
+
+A new team can be created or a member can be added to a team by
+creating a PR against the [kubernetes/org] repo. The PR must say why the
+change is needed, and be approved by the relevant `OWNERS` or the SIG leads.
+
+For example, addition of a member to `foo-maintainers` must be approved
+by the `OWNERS` of the repo `foo` or the leads of the SIG associated
+with the repo.
+
+[assign role]: https://git.k8s.io/org/admin/README.md#organization-roles
 [bot commands]: https://go.k8s.io/bot-commands
 [community membership]: /community-membership.md
 [GitHub Administration Team]: /github-management/README.md#github-administration-team
+[Organization roles]:
+https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles
 [org permissions]:
 https://help.github.com/articles/permission-levels-for-an-organization/
+[@kubernetes/owners]: https://github.com/orgs/kubernetes/teams/owners
+[kubernetes/org]: https://github.com/kubernetes/org
 [OWNERS]: /contributors/guide/owners.md
 [peribolos]: https://sigs.k8s.io/prow/cmd/peribolos
 [repo permissions]:

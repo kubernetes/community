@@ -18,18 +18,8 @@ mailing list. At a minimum, the email should contain:
   - [ ] are a Kubernetes GitHub org [member]
   - [ ] have completed the [Inclusive Open Source Community Orientation course]
 
-- [ ] Once lazy consensus has been achieved, update the following
-      files in the respective repos:
-  - [ ] [kubernetes/community]: [`sigs.yaml`] and use the [generator doc]
-        to update `README.md`, `OWNERS_ALIASES`, and SIG lead Slack usergroup
-        files
-  - [ ] [kubernetes/community]: for SIGs, add each new lead's GitHub login and
-        Slack user ID to [`users.yaml`]; the Slack config presubmit fails if a
-        lead is missing
-  - [ ] [kubernetes/org]: `OWNERS_ALIASES`, [milestone-maintainers team],
-        kubernetes and kubernetes-sigs [team configs]
-  - [ ] [kubernetes/enhancements]: `OWNERS_ALIASES`
-  - [ ] [kubernetes/k8s.io](https://github.com/kubernetes/k8s.io): `groups/groups.yaml` - leads email group members
+- [ ] Once lazy consensus has been achieved, open a [leadership change issue]
+      and complete its checklist of files and access to update.
 
 - [ ] Update all communication properties used by the community group.
       See [sig-wg-lifecycle.md] for details.
@@ -42,13 +32,6 @@ administration of the election.
 [kubernetes-dev]: https://groups.google.com/a/kubernetes.io/g/dev
 [steering-private]: steering-private@kubernetes.io
 [member]: /community-membership.md#member
-[`sigs.yaml`]: /sigs.yaml
-[generator doc]: /generator
-[`users.yaml`]: /communication/slack-config/users.yaml
-[kubernetes/community]: https://github.com/kubernetes/community
-[kubernetes/org]: https://github.com/kubernetes/org
-[kubernetes/enhancements]: https://github.com/kubernetes/enhancements
-[milestone-maintainers team]: https://git.k8s.io/org/config/kubernetes/sig-release/teams.yaml
-[team configs]: https://git.k8s.io/org/config
+[leadership change issue]: https://github.com/kubernetes/community/issues/new?template=leadership-change.yml
 [Inclusive Open Source Community Orientation course]: https://training.linuxfoundation.org/training/inclusive-open-source-community-orientation-lfc102/
 [sig-wg-lifecycle.md]: /sig-wg-lifecycle.md
