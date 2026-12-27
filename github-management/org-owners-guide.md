@@ -65,7 +65,7 @@ Suggestions on how to migrate an existing repository are described below.
     `k8s-sig-<sig-name-repo-belongs-to>` using *Topics* under the
     Repository section of the org-level settings page.
   * Create a PR against [kubernetes/org] to add github teams as per the
-    [team guidance](#team-guidance) for allotting repo admin and write access.
+    [team guidance](permissions.md#team-guidance) for allotting repo admin and write access.
     Include the repository name pattern in [`config/restrictions.yaml`](https://github.com/kubernetes/org/blob/main/config/restrictions.yaml) under
     the appropriate SIG path restriction.
   * Verify that all users listed for admin or write access are members of the
@@ -94,61 +94,7 @@ For clarity, here is the guidance for Kubernetes GitHub organizations:
 
 ## Team Guidance
 
-### Nomenclature
-
-Each organization should have the following teams:
-
-- teams for each repo `foo`
-  - `foo-admins`: granted admin access to the `foo` repo
-  - `foo-maintainers`: granted write access to the `foo` repo
-  - `foo-reviewers`: granted read access to the `foo` repo; intended to be used
-    as a notification mechanism for interested/active contributors for the `foo`
-    repo
-- a `bots` team
-  - should contain bots such as @k8s-ci-robot and @thelinuxfoundation that are
-    necessary for org and repo automation
-- an `owners` team
-  - should be populated by everyone who has `owner` privileges to the org
-  - gives users the opportunity to ping owners as a group rather than having to
-    search for individuals
-
-**NB**: Not all organizations in use today currently follow this team guidance.
-We are looking to coalesce existing teams towards this model, and use this model
-for all orgs going forward.  Notable discrepancies at the moment:
-
-- `foo-reviewers` teams are considered a historical subset of
-  `kubernetes-sig-foo-pr-reviews` teams and are intended mostly as a fallback
-  notification mechanism when requested reviewers are being unresponsive.
-  Ideally OWNERS files can be used in lieu of these teams.
-
-### Structure and Process
-
-Guidelines on how to create and structure teams are described below:
-
-#### Structure
-
-**Renaming a team**:
-
-To rename a team, add the `previously: <old-team-name>` field to the team
-and rename the `name` of the team to the new name.
-
-**Creating a team**:
-
-- Unless a member is part of the [@kubernetes/owners] team, they needed to be
-  added to the `members` list in the team. Members of the
-  [@kubernetes/owners] team *must* be added to the `maintainers` list because
-  of how the GitHub API works.
-- The `privacy` of a team *must* be `closed`.
-
-#### Process
-
-A new team can be created or a member can be added to a team by
-creating a PR against the [kubernetes/org] repo. The PR must be
-approved by the relevant `OWNERS` or the SIG leads.
-
-For example, addition of a member to `foo-maintainers` must be approved
-by the `OWNERS` of the repo `foo` or the leads of the SIG associated
-with the repo.
+See [Team Guidance](permissions.md#team-guidance) in GitHub Permissions.
 
 ## Project Board Guidance
 
@@ -213,7 +159,7 @@ a new repository are described below.
   * If the repo is a [SIG Repository], add a new topic of the form
   `k8s-sig-<sig-name-repo-belongs-to>` using *Topics* under the
   Repository section of the org-level settings page.
-  * Create a PR against [kubernetes/org] to add teams as per the [team guidance](#team-guidance)
+  * Create a PR against [kubernetes/org] to add teams as per the [team guidance](permissions.md#team-guidance)
   for alloting repo admin and write access.
   * Once the above PR is merged and the postsubmit has run, the new GitHub teams
   will be created and should have access automatically assiged by peribolos.

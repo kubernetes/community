@@ -1,5 +1,8 @@
 # GitHub Permissions
 
+This document is for people requesting access to a repository or team, and for
+people reviewing those requests.
+
 GitHub provides a limited permissions model for organizations and repositories.
 It lacks granularity, and for the most part is "all or nothing". This doesn't
 scale well with the size and velocity of the Kubernetes project.
@@ -90,12 +93,71 @@ repo in the organization. Read access allows you to be assigned issues and PRs
 in the repository, but that's about it. It is provided by default to every
 member in the organization.
 
+## Team Guidance
+
+### Nomenclature
+
+Each organization should have the following teams:
+
+- teams for each repo `foo`
+  - `foo-admins`: granted admin access to the `foo` repo
+  - `foo-maintainers`: granted write access to the `foo` repo
+  - `foo-reviewers`: granted read access to the `foo` repo; intended to be used
+    as a notification mechanism for interested/active contributors for the `foo`
+    repo
+- a `bots` team
+  - should contain bots such as @k8s-ci-robot and @thelinuxfoundation that are
+    necessary for org and repo automation
+- an `owners` team
+  - should be populated by everyone who has `owner` privileges to the org
+  - gives users the opportunity to ping owners as a group rather than having to
+    search for individuals
+
+**NB**: Not all organizations in use today currently follow this team guidance.
+We are looking to coalesce existing teams towards this model, and use this model
+for all orgs going forward.  Notable discrepancies at the moment:
+
+- `foo-reviewers` teams are considered a historical subset of
+  `kubernetes-sig-foo-pr-reviews` teams and are intended mostly as a fallback
+  notification mechanism when requested reviewers are being unresponsive.
+  Ideally OWNERS files can be used in lieu of these teams.
+
+### Structure and Process
+
+Guidelines on how to create and structure teams are described below:
+
+#### Structure
+
+**Renaming a team**:
+
+To rename a team, add the `previously: <old-team-name>` field to the team
+and rename the `name` of the team to the new name.
+
+**Creating a team**:
+
+- Unless a member is part of the [@kubernetes/owners] team, they needed to be
+  added to the `members` list in the team. Members of the
+  [@kubernetes/owners] team *must* be added to the `maintainers` list because
+  of how the GitHub API works.
+- The `privacy` of a team *must* be `closed`.
+
+#### Process
+
+A new team can be created or a member can be added to a team by
+creating a PR against the [kubernetes/org] repo. The PR must be
+approved by the relevant `OWNERS` or the SIG leads.
+
+For example, addition of a member to `foo-maintainers` must be approved
+by the `OWNERS` of the repo `foo` or the leads of the SIG associated
+with the repo.
 
 [bot commands]: https://go.k8s.io/bot-commands
 [community membership]: /community-membership.md
 [GitHub Administration Team]: /github-management/README.md#github-administration-team
 [org permissions]:
 https://help.github.com/articles/permission-levels-for-an-organization/
+[@kubernetes/owners]: https://github.com/orgs/kubernetes/teams/owners
+[kubernetes/org]: https://github.com/kubernetes/org
 [OWNERS]: /contributors/guide/owners.md
 [peribolos]: https://sigs.k8s.io/prow/cmd/peribolos
 [repo permissions]:
