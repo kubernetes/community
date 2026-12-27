@@ -200,21 +200,24 @@ aliases:
     - soltysh
 ## BEGIN CUSTOM CONTENT
   provider-aws:
+    - DavidXU12345
     - justinsb
-    - nckturner
-    - wongma7
+    - samuhale
+    - YangjinanHu
   provider-azure:
-    - craiglpeters
     - feiskyer
-    - khenidak
   provider-gcp:
-    - abgworrall
+    - aojea
+    - bowei
+    - msau42
+    - thockin
+    - wojtek-t
   provider-ibmcloud:
     - spzala
   provider-openstack:
-    - dulek
-    - jichenjc
     - kayrus
+    - mandre
+    - stephenfin
     - zetaab
   provider-vmware:
     - cantbewong
